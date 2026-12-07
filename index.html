@@ -62,7 +62,7 @@ function lang(v){document.documentElement.lang=v;document.documentElement.dir=v=
 $('lang-toggle').textContent=v==='en'?'العربية':'English';$('case-search').placeholder=T('القط الأسود، Grayson، 27…','Black Cat, Grayson, 27…');opt0.textContent=T('اكتشاف جديد','New discovery');for(const c of cases)options.querySelector('option[value="'+c.id+'"]').textContent=c.querySelector('.num').textContent+' — '+name(c);theme(document.documentElement.dataset.theme||'day');window.caseArchiveRefresh();}
 $('lang-toggle').onclick=()=>lang(document.documentElement.lang==='en'?'ar':'en');theme(read('lcf-theme','day')==='night'?'night':'day');lang(read('lcf-language','ar')==='en'?'en':'ar');
 // Analytics is deliberately inactive until the owner creates a GoatCounter site and opts in to public counts.
-const GOATCOUNTER_SITE = ''; // Enter the assigned site code only, e.g. my-site (never an API key).
+const GOATCOUNTER_SITE = 'leonida-case-files'; // Enter the assigned site code only, e.g. my-site (never an API key).
 if(/^[a-z0-9-]+$/.test(GOATCOUNTER_SITE)&&location.protocol==='https:'){
  const stat=$('visitor-stat');delete stat.dataset.ar;delete stat.dataset.en;stat.textContent=T('جارٍ جلب العداد…','Loading visitor count…');const scr=document.createElement('script');scr.async=true;scr.src='https://gc.zgo.at/count.js';scr.dataset.goatcounter='https://'+GOATCOUNTER_SITE+'.goatcounter.com/count';scr.onload=()=>{if(window.goatcounter&&window.goatcounter.visit_count){stat.textContent='';window.goatcounter.visit_count({append:'#visitor-stat',path:'TOTAL',type:'svg'});}else stat.textContent=T('العداد غير متاح','Counter unavailable');};scr.onerror=()=>{stat.textContent=T('العداد غير متاح','Counter unavailable')};document.head.append(scr);
 }
